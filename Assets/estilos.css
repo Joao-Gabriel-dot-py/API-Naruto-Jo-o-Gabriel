@@ -1,0 +1,348 @@
+/* Escopor de Variáveis */
+
+:root{
+    /* Cores Gerais */
+    --fundo-transparente: rgba(255, 255, 255, 0);
+
+    /* Cores para Konoha */
+    --konoha-botoes: rgba(0, 0, 255, 0.599);
+    --konoha-dark-color: #270140;
+    --konoha-middle-color: #CA4E4E;
+    --konoha-light-color: #F2DA91;
+
+    /* Cores para Suna */
+    --suna-botoes: #3772A6;
+    --suna-dark-color: #594E18;
+    --suna-middle-color: #A67D32;
+    --suna-light-color: #d4b166;
+
+    /* Cores para Kiri */
+    --kiri-botoes: #5D8AA6;
+    --kiri-dark-color: #4C3959;
+    --kiri-middle-color: #587362;
+    --kiri-ligth-color : #618C56;
+
+    /* Cores para Iwa */
+    --iwa-botoes: #4aa4b8;
+    --iwa-dark-color: #252626;
+    --iwa-middle-color:#626b76 ;
+    --iwa-ligth-color: #64a8c3;
+
+    /* Cores para Kumo */
+    --kumo-botoes: #3981BF;
+    --kumo-dark-color: #1C2614;
+    --kumo-middle-color: #6a5943;
+    --kumo-light-color: #C2EDF2;
+
+    /* Cores para Ame */
+    --ame-botoes: #591943;
+    --ame-dark-color: #333140;
+    --ame-middle-color: #5F4A8C;
+    --ame-light-color: #9784BF;
+}
+
+/* Tela principai - CSS*/
+
+html {
+    font-family: sans-serif;
+}
+
+.home-body {
+    background-image: url(Images/Konohagakure_no_Sato.webp);
+    background-size: cover;
+    height: 100vh;
+    font-family: sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.home-main {
+    background-color: #270140;
+    padding: 2em;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 50vw;
+    height: 30vh;
+    gap: 1.5em;
+
+    h1 {
+        color: whitesmoke;
+        font-family: sans-serif;
+        text-align: center;
+        font-size: 22px;
+    }
+
+    a {
+        color: black;
+        background-color: #D9D9D9;
+        text-decoration: none;
+        padding: .7em;
+        width: 150px;
+        text-align: center;
+        font-weight: bolder;
+        font-size: 20px;
+        transition: .5s;
+    }
+
+    a:active {
+        background-color: color-mix(in srgb, #D9D9D9, black);
+    }
+
+    box-shadow: 0 .7em 1em rgba(0, 0, 0, .7);
+}
+
+/* Media Queries */
+
+@media screen and (min-width: 28.25em) {
+    .home-body {
+        background-image: url(Images/Konohagakure_no_Sato.webp);
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: bottom;
+        backdrop-filter: blur(3px);
+    }
+
+    .home-main {
+        width: 30vw;
+    }
+}
+
+/* Tela das Vilas - CSS */
+
+.vilas-body {
+    background-image: url(Images/Konohagakure_no_Sato.webp);
+    background-size: cover;
+    margin: 0;
+    background-attachment: fixed;
+    transition: background-image 0.5s;
+}
+
+.vilas-purple-header {
+    background-color: var(--konoha-dark-color);
+    padding: 1em;
+    transition: background-color .5s;
+}
+
+.vilas-nav {
+    background-color: #D9D9D9;
+    padding: 1em;
+    display: flex;
+    justify-content: center;
+    gap: .4em;
+
+    button {
+        border: none;
+        background-color: var(--fundo-transparente);
+        font-size: 16px;
+        color: var(--konoha-botoes);
+        font-weight: bolder;
+        transition: transform .3s;
+    }
+
+    button:hover {
+        transform: scale(1.5);
+    }
+
+    button:active {
+        color:var(--konoha-dark-color);
+    }
+}
+
+.wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.vilas-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 3em;
+
+    h1 {
+        text-align: center;
+        color: white;
+        font-size: 48px;
+        text-shadow: 2px 2px 2px black;
+        margin-top: 2.5em;
+    }
+}
+
+.grupo-ninjas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 2em;
+    width: 60vw;
+}
+
+footer {
+    background-color: var(--konoha-dark-color);
+    color: white;
+    padding: 4em;
+    margin-top: auto;
+    text-align: center;
+    transition: background-color .5s;
+}
+
+/* Médias Queries - Vilas - Grande */
+
+@media screen and (min-width: 31.25em) {
+    .vilas-body {
+        background-image: url(Images/Konohagakure_no_Sato.webp);
+        background-size: cover;
+        background-position: bottom;
+        backdrop-filter: blur(2px);
+        height: 100vh;
+    }
+
+    .vilas-nav {
+        font-size: 64px;
+        padding: 30px;
+        justify-content: center;
+    }
+
+    .grupo-ninjas {
+        grid-template-columns: repeat(3, 1fr);
+        width: 50vw;
+    }
+}
+
+/* Formatação dos cards */
+
+.card {
+    width: 100%;
+    height: 300px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: .5s transform;
+    perspective: 10px;
+    
+    img {
+        width: 100%;
+        height: 100%;
+    }
+
+    
+}
+
+.card-front {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: absolute;
+    backface-visibility: hidden;
+    background-color: white;
+    overflow-y: hidden;
+
+    h2 {
+        font-size: 14px;
+        color: rgba(0, 0, 0, 0.556);
+    } 
+    
+}
+
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: white;
+    transform: rotateY(180deg);
+    backface-visibility: hidden;
+
+    span {
+        font-weight: bold;
+    }
+    
+    p {
+        word-wrap: break-word;
+        padding: .5em;
+        text-align: justify;
+        font-size: 12px;
+    }
+}
+
+.card-konoha {
+    outline: .5em solid var(--konoha-middle-color);
+
+    h2 {
+        background-color: var(--konoha-middle-color);
+        width: 100%;
+        padding: 1em;
+        box-sizing: border-box;
+        margin-top: 0px;
+    }
+}
+
+.card-suna {
+    outline: .5em solid var(--suna-light-color);
+
+    h2 {
+        background-color: var(--suna-light-color);
+        width: 100%;
+        padding: em;
+        box-sizing: border-box;
+        margin-top: 0px;
+    }
+}
+
+.card-kiri {
+    outline: .5em solid var(--kiri-botoes);
+
+    h2 {
+        background-color: var(--kiri-botoes);
+        width: 100%;
+        padding: 1em;
+        box-sizing: border-box;
+        margin-top: 0px;
+    }
+}
+
+.card-iwa {
+    outline: .5em solid var(--iwa-middle-color);
+
+    h2 {
+        background-color: var(--iwa-middle-color);
+        width: 100%;
+        padding: 1em;
+        box-sizing: border-box;
+        margin-top: 0px;
+        color: rgba(255, 255, 255, 0.7);
+    }
+}
+
+.card-kumo {
+    outline: .5em solid var(--kumo-middle-color);
+
+    h2 {
+        background-color: var(--kumo-middle-color);
+        width: 100%;
+        padding: 1em;
+        box-sizing: border-box;
+        margin-top: 0px;
+        color: rgba(255, 255, 255, 0.7);
+    }
+}
+
+.card-ame {
+    outline: .5em solid var(--ame-middle-color);
+
+    h2 {
+        background-color: var(--ame-middle-color);
+        color: rgba(255, 255, 255, 0.7);
+        width: 100%;
+        padding: 1em;
+        box-sizing: border-box;
+        margin-top: 0px;
+    }
+}
+
+.card:active {
+    transform: rotateY(180deg);
+}
